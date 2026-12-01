@@ -11,6 +11,7 @@ import ai.searchavo.search.SourceFailure;
 import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
 import ai.searchavo.search.Vitality;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -54,6 +55,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void mapsRealResponseShape() {
     server.route(
         "/search/repositories",
@@ -129,6 +131,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aRepositoryStatesItsTopicsAsTagsAndItsPositionAsRank() {
     server.route(
         "/search/repositories",
@@ -199,6 +202,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aRepositoryStatesIfItIsAForkOrArchived() {
     server.route(
         "/search/repositories",
@@ -219,6 +223,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void sendsTokenOnlyWhenConfiguredAndNeverInTheUrl() {
     server.route("/search/repositories", FixtureServer.Reply.ok("{\"items\":[]}"));
     source("ghp_secret").search(query("x", List.of()));
@@ -239,6 +244,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void asksForForksTooLeavesOutArchivedAndAddsAlternativesToAOneWordQuery() {
     assertThat(sentQuery(query("rag", List.of("retrieval augmented generation", "vector search"))))
         .isEqualTo(
@@ -246,12 +252,14 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aQueryOfSeveralWordsIsSentAloneSoOrDoesNotBindToItsLastWord() {
     assertThat(sentQuery(query("vector database", List.of("embeddings", "similarity search"))))
         .isEqualTo("vector database fork:true archived:false");
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aTranslatedQueryIsSentInEnglishOnly() {
     SourceQuery translated =
         new SourceQuery(
@@ -265,12 +273,14 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void searchQualifiersAndOperatorsInTheTextAreSentAsPlainWords() {
     assertThat(sentQuery(query("user:models -is:private \"x\"", List.of())))
         .isEqualTo("user models is private x fork:true archived:false");
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aLongQueryIsCutAtAWordToStayInsideGitHubsLimit() {
     String words = "agent ".repeat(60).trim();
 
@@ -283,6 +293,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void rateLimitBecomesRateLimitedWithRetryAfterFromResetHeader() {
     long reset = Instant.parse("2026-10-22T10:00:45Z").getEpochSecond();
     server.route(
@@ -299,6 +310,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void serverErrorBecomesUnavailable() {
     server.route("/search/repositories", new FixtureServer.Reply(502, "bad gateway", Map.of(), 0));
     assertThatThrownBy(() -> source("").search(query("x", List.of())))
@@ -306,6 +318,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void malformedJsonBecomesUnavailable() {
     server.route("/search/repositories", FixtureServer.Reply.ok("<html>"));
     assertThatThrownBy(() -> source("").search(query("x", List.of())))
@@ -313,6 +326,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void nonAiRepositoriesAreFilteredOutByTheRelevanceGate() {
     server.route(
         "/search/repositories",
@@ -329,6 +343,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void missingDatesStayUnknown() {
     server.route(
         "/search/repositories",
@@ -344,6 +359,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void timeoutIsEnforcedByTheHttpClient() {
     server.route(
         "/search/repositories", new FixtureServer.Reply(200, "{\"items\":[]}", Map.of(), 3_000));
@@ -359,6 +375,7 @@ class GitHubSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void searchesTheContentWordsWhenTheQueryHasThem() {
     server.route("/search/repositories", FixtureServer.Reply.ok("{\"items\":[]}"));
     source("")
