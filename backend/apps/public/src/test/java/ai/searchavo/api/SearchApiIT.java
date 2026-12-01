@@ -10,6 +10,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import ai.searchavo.TestcontainersConfiguration;
 import ai.searchavo.search.SourceFailure;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.ResourceType;
 import com.jayway.jsonpath.JsonPath;
 import java.util.List;
@@ -32,6 +33,10 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      businessRules = {"BR-015", "BR-016"},
+      requirements = {"C-015"})
   void aggregatesLiveAndCuratedAndDisclosesEverySource() throws Exception {
     FAKE.set(q ->
         List.of(
@@ -65,6 +70,11 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      scenario = "A4: A Source Fails, Times Out or Is Paused",
+      businessRules = {"BR-007"},
+      requirements = {"NFR-003"})
   void failingSourceGivesPartialResultsNotAnError() throws Exception {
     FAKE.set(q -> {
       throw new SourceFailure.Unavailable("boom");
@@ -82,6 +92,10 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      scenario = "A4: A Source Fails, Times Out or Is Paused",
+      requirements = {"NFR-001"})
   void slowSourceTimesOutWithinBudget() throws Exception {
     FAKE.set(q -> {
       try {
@@ -99,6 +113,9 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      businessRules = {"BR-006"})
   void repeatedSearchIsServedFromRedis() throws Exception {
     String q = unique("cache me");
     FAKE.set(x ->
@@ -120,6 +137,10 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      businessRules = {"BR-017", "BR-018"},
+      requirements = {"NFR-005"})
   void unknownDatesAreExplicitAndFiltersAndSortWork() throws Exception {
     String q = unique("datesort");
     FAKE.set(x ->
@@ -172,6 +193,7 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void discoveredDateIsRecordedByTheCatalogAndDetailPageWorks() throws Exception {
     String url =
         "https://github.com/acme/detail-ai-" + UUID.randomUUID().toString().substring(0, 8);
@@ -212,6 +234,9 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      businessRules = {"BR-018"})
   void licenceFilterIgnoresCase() throws Exception {
     String q = unique("licence case");
     FAKE.set(x ->
@@ -234,6 +259,7 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A1: Invalid Query or Filter")
   void tooManyFilterValuesAreRejected() throws Exception {
     var request = get("/api/v1/search").param("q", "ok");
     for (int i = 0; i < 21; i++) {
@@ -243,6 +269,10 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      scenario = "A3: Query in Another Language",
+      businessRules = {"BR-021"})
   void italianQueryIsExpandedAndDisclosed() throws Exception {
     mvc.perform(get("/api/v1/search").param("q", "app per tradurre"))
         .andExpect(jsonPath("$.interpretation.expandedTerms[0]").value("translation"))
@@ -251,12 +281,14 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void openSourceUnknownBindsByWireValue() throws Exception {
     mvc.perform(get("/api/v1/search").param("q", "x").param("openSource", "unknown"))
         .andExpect(status().isOk());
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void cacheKeysNeverContainRawQueryText() throws Exception {
     FAKE.set(q ->
         java.util.List.of(
@@ -276,6 +308,10 @@ class SearchApiIT extends ApiTestBase {
   }
 
   @Test
+  @UseCase(
+      id = "UC-001",
+      scenario = "A1: Invalid Query or Filter",
+      businessRules = {"BR-001", "BR-002"})
   void invalidInputIsRejectedAsProblemJson() throws Exception {
     mvc.perform(get("/api/v1/search").param("q", "x".repeat(201)))
         .andExpect(status().isBadRequest());
