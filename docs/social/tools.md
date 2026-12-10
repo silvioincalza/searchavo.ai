@@ -8,17 +8,21 @@ choice is **proposed** until the maintainer approves it.
 
 | Job | Tool | Licence | Why |
 |---|---|---|---|
-| Schedule and publish | **Postiz**, self-hosted | AGPL-3.0 | The only mature, actively maintained open-source scheduler found that publishes to Instagram in its free edition, and to LinkedIn, X, Bluesky, Mastodon and Threads from the same calendar. |
+| Schedule and publish | **Postiz**, self-hosted | AGPL-3.0 | The only actively maintained open-source scheduler found that publishes to Instagram in its free edition, and to LinkedIn, X, Bluesky, Mastodon and Threads from the same calendar. |
 | Make the images | **Penpot** | MPL-2.0 | Design files in the browser, with components for the post templates and the design tokens as colours. |
 | Edit video and screen recordings | **Shotcut** | GPL-3.0 | Cuts a screen recording to 9:16 for a reel. |
-| Measure | Instagram **Insights** | not open source | The numbers of a post exist only at Meta. The site adds no tracking for social media ([README](README.md#rules-that-never-change)). |
+| Measure | Instagram **Insights** | not open source | The numbers of a post exist only at Meta. A post adds no tracking of its own ([README](README.md#rules-that-never-change)). |
 
-The drawback of Postiz is its weight: nine containers, because it schedules through Temporal (below). What would
+Postiz has two drawbacks. Its security record: 32 published security advisories, 8 of them critical and 12 high
+([advisories](https://github.com/gitroomhq/postiz-app/security/advisories)), among them an unauthenticated file
+read through its uploads path and an account takeover through social sign-in. Whoever runs it installs every
+release at once, keeps its login off the internet, and counts on the tokens in its database being the prize. And
+its weight: nine containers, because it schedules through Temporal (below). What would
 change the choice: TryPost growing up (same job with three containers), or the profile staying on Instagram alone
 with two posts a week, where scheduling in the Instagram app itself is enough and no server is needed.
 
 Before the first self-hosted tool is installed, the choice is an ADR (`/adr`), with its cost in
-[costs.md](../architecture/costs.md).
+[costs.md](../architecture/costs.md) and the advisories of the release it installs read on that day.
 
 ## Schedule and publish
 
@@ -50,7 +54,8 @@ Any tool that publishes to Instagram goes through Meta's API, with the same cond
 - In development mode only people with a role on the app can use it; Postiz adds a stand-alone profile as an
   Instagram Tester. **to validate** with one test post: that a post published by an app in development mode is public.
 - Images are **JPEG** and must sit on a **public URL** at the moment of publishing, so the tool's media storage is
-  reachable from the internet even when its login is not. A carousel has up to 20 items.
+  reachable from the internet even when its login is not. The most items in a carousel is **to validate** on Meta's
+page before a carousel is planned.
 - Meta states two limits for posts through the API in 24 hours, 100 in one place and 50 in another
   ([limit reference](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/content_publishing_limit)).
   Two posts a week are far below both.
@@ -78,7 +83,9 @@ Wherever it runs:
 
 - It is not part of the product: its own namespace, its own database, no access to the product's data, never in the
   searchavo chart.
-- The login is reachable only over the VPN, like the back office. Only the media files are public.
+- The login is reachable only over the VPN, like the back office. Only the media files are public. **to validate**:
+  Postiz serves both from one app, and its uploads path is where its worst advisory was, so the split is proven on
+  staging before a token is stored.
 - The Meta app secret, the database password and Postiz's own secrets live in OpenBao, with the `SA_` prefix where
   the project names them.
 - PostgreSQL is backed up daily: the tokens and the post history live there.
@@ -107,9 +114,9 @@ Not needed for the start. Listed so the choice is made once.
 
 | Job | Tool | Licence | Note |
 |---|---|---|---|
-| A page of links behind the bio | [LittleLink](https://github.com/sethcottle/littlelink) (MIT), [LinkStack](https://github.com/LinkStackOrg/LinkStack) (AGPL-3.0) | | Not needed: the bio links to the site, which is one page with one box. |
-| Short links | [Shlink](https://github.com/shlinkio/shlink), [Kutt](https://github.com/thedevs-network/kutt), [YOURLS](https://github.com/YOURLS/YOURLS) | MIT | Not used: a short link counts clicks, which is tracking the Privacy page does not cover. |
-| Web analytics | [Plausible CE](https://github.com/plausible/analytics) (AGPL-3.0), [Umami](https://github.com/umami-software/umami) (MIT) | | A product decision with its own ADR and a change of the Privacy page, not a social media choice. |
+| A page of links behind the bio | [LittleLink](https://github.com/sethcottle/littlelink), [LinkStack](https://github.com/LinkStackOrg/LinkStack) | MIT, AGPL-3.0 | Not needed: the bio links to the site, which is one page with one box. |
+| Short links | [Shlink](https://github.com/shlinkio/shlink), [Kutt](https://github.com/thedevs-network/kutt), [YOURLS](https://github.com/YOURLS/YOURLS) | MIT | Not used: a short link counts clicks, which is tracking of its own ([README](README.md#rules-that-never-change)). |
+| Web analytics | [Plausible CE](https://github.com/plausible/analytics), [Umami](https://github.com/umami-software/umami) | AGPL-3.0, MIT | Not a social media choice: what the site measures is decided in [ADR 0042](../architecture/decisions/ADR-0042-monetisation.md). |
 | Following sources | [FreshRSS](https://github.com/FreshRSS/FreshRSS) | AGPL-3.0 | Not needed: the catalog's own New in the catalog list is the feed. |
 
 ## Not covered by any open-source tool

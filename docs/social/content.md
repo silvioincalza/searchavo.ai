@@ -32,6 +32,8 @@ signed in.
 
 ## Assets
 
+The sizes are the ones Instagram shows without cropping and are **to validate** with the first post of each kind.
+
 | Asset | Size | Used for |
 |---|---|---|
 | Feed post, carousel slide | 1080 × 1350 (4:5) | Instagram feed |
@@ -59,8 +61,8 @@ word written on it.
 | When there is one | **Coming up**, as a story, the week before an event |
 | When there is one | **Built in the open** |
 
-Two posts a week is the most that one person keeps up next to the product. A week with nothing true to say has no
-post.
+Two feed posts a week, Monday and Thursday, are the plan; a story or a **Built in the open** image comes on top only
+when there is one. A week with nothing true to say has no post.
 
 ## Caption templates
 
@@ -133,13 +135,13 @@ Source: [source]. More AI events at searchavo.ai/events.
 - A question gets an answer within two working days, in plain words, with a link when one helps.
 - A report of wrong information about a resource goes through **Report** on the resource page (UC-009), so it
   reaches the review queue. The reply says so and gives the link.
-- A request to list a resource gets the answer that the catalog is filled from the disclosed sources by the Scout
-  and reviewed by a person, with a link to the Sources page.
+- A request to list a resource gets the answer that the Scout collects the catalog from the disclosed sources and
+  that some kinds wait for a person's review, with a link to the Sources page.
 - Spam and insults are hidden, not answered.
 
 ## What to watch
 
 Instagram shows reach, follows and profile visits per post under **Insights**, in the app and in Meta Business
 Suite. Once a month the maintainer notes which format brought the most profile visits and drops the one that brought
-the fewest. Visits to the site are not tied to a post: the site adds no tracking for it
-([README](README.md#rules-that-never-change)).
+the fewest. A post adds no tracking of its own ([README](README.md#rules-that-never-change)); what the site itself
+measures after consent is in [ADR 0042](../architecture/decisions/ADR-0042-monetisation.md).
