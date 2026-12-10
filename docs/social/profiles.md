@@ -2,7 +2,8 @@
 
 The texts of every profile. All of them are **proposed** until the maintainer approves them. English only, like the
 site. The words follow the content rules of the design system ([frontend/design](../../frontend/design/README.md)):
-the way a knowledgeable colleague talks, no invented number.
+the way a knowledgeable colleague talks, no invented number. The limits in the tables are Instagram's and are
+**to validate** in the app when the profile is filled in.
 
 ## Instagram `@searchavo.ai`
 
@@ -53,5 +54,3 @@ Metasearch for the AI world: one box, every source, and the proof behind every a
 | a quote checked word for word in the source | "verified facts", "fact-checked" (a quote proves that the source said it, not that it is true) |
 | every source, named | a count of sources, resources or users typed by hand |
 | open source, Apache-2.0 | "free forever" |
-
-The name is always written `searchavo.ai`, lower case, also at the start of a sentence.

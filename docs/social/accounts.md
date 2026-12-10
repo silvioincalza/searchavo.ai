@@ -8,15 +8,16 @@
 | Facebook Page | searchavo.ai | The maintainer's personal Facebook profile is the Page admin | **proposed**: only if a tool logs in through Facebook Login, which needs a Page linked to the profile (see [tools.md](tools.md#what-meta-requires)) |
 | LinkedIn, Bluesky, Mastodon, X, Threads | — | — | **proposed**: only when a post format in [content.md](content.md) has run on Instagram for a month |
 
-If `searchavo.ai` is taken on Instagram, the fallbacks are `searchavo` and `searchavo.app`, in this order. The handle
-is the same on every network where it is free.
+If `searchavo.ai` is taken on Instagram, or Instagram refuses a name that ends like a domain, the fallback is
+`searchavo`. The handle is the same on every network where it is free.
 
 ## The address of the accounts
 
-**proposed** `social@searchavo.ai` is the address of every social media account, so every confirmation code and
-notification lands in one inbox and no account depends on a personal address. It is a forwarding address on the
-domain, not a mailbox to pay for. It is not on the site: the contact address for users stays the one on the Privacy
-page.
+**proposed** `social@searchavo.ai` is the address of every social media account, so no account shows a personal
+address and the address can move to another inbox without changing any account. It is a forwarding address on the
+domain, to the maintainer's inbox, not a mailbox to pay for. It is not on the site: the contact address for users
+stays the one on the Privacy page. A message to it that asks for a code, a password or a login is never answered:
+Meta asks for those only on its own screens.
 
 ## One login: how it works
 
@@ -30,10 +31,17 @@ sit in the same **Accounts Center** with the same login. Meta then lets the main
 The web sign-up at instagram.com/accounts/emailsignup creates a separate Meta account with its own password. Do not
 use it.
 
+The drawback, **proposed** with it: the project's profile stands or falls with one personal Meta account. If Meta
+locks or bans that account, or someone takes it over, the project profile goes with it, and Meta's recovery of a
+personal account is slow and not certain. What limits it: two-factor authentication and the recovery codes (below),
+and a second person with full control of the Page and the profile in Meta Business Suite once there is one to
+trust with it. The other way, a separate Meta account for the project with its own password, has no such tie and
+costs a second login to keep safe.
+
 ## Create the Instagram profile
 
-Do this on the phone, in the Instagram app, logged in as the personal profile. It takes about three minutes. The
-menu names are the ones of the app in English; Meta renames them from time to time.
+Do this on the phone, in the Instagram app, logged in as the personal profile. The menu names are the ones of the
+app in English and are **to validate** on the day: Meta renames and moves them.
 
 1. Profile → tap the username at the top → **Add account** → **Create new account**.
 2. Username: `searchavo.ai`.

@@ -34,5 +34,6 @@ Each line below, and each choice in the other pages, carries one of three marks:
 - The maintainer approves every post, text and image, before it is scheduled.
 - No access token, password, app secret or recovery code goes into this repository. The secrets of a self-hosted
   tool live in OpenBao, like every other secret.
-- A link from a post adds nothing that the [Privacy page](../mockups/uc-015-read-mission-privacy-and-terms.md) does
-  not cover: no tracking parameter, no pixel, no third-party script on the site.
+- A post adds no tracking of its own: no tracking parameter on a link, no pixel, no short link. What the site
+  measures, and only after consent, is in [ADR 0042](../architecture/decisions/ADR-0042-monetisation.md) and on the
+  [Privacy page](../../frontend/src/i18n/locales/en.legal.json).
