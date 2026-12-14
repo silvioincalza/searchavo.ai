@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 ARG BUILD=source
-FROM --platform=$BUILDPLATFORM docker.io/library/eclipse-temurin:25-jdk@sha256:ce2ef9d2d67a68de5e196d4de9d743327c44a10b57fe02ec39f572c652cacfd3 AS app-source
+FROM --platform=$BUILDPLATFORM docker.io/library/eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677 AS app-source
 WORKDIR /src
 COPY api ./api
 COPY backend ./backend
@@ -11,7 +11,7 @@ COPY prebuilt/public.jar /app.jar
 
 FROM app-${BUILD} AS app
 
-FROM docker.io/library/eclipse-temurin:25-jre@sha256:4ed132f6832e9804b123e89a849a7b4502756ae64a4ee08ebab939d9d5d0a9fa
+FROM docker.io/library/eclipse-temurin:25-jre@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
 RUN useradd --system --uid 10001 searchavo
 USER 10001
 COPY --from=app /app.jar /app/app.jar
