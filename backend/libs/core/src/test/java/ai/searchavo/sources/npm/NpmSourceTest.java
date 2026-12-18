@@ -6,6 +6,7 @@ import ai.searchavo.search.PopularityKind;
 import ai.searchavo.search.PopularityMetric;
 import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -47,6 +48,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmMapsPackageRepositoryAndWeeklyDownloads() {
     server.route("/-/v1/search", FixtureServer.Reply.ok(FixtureServer.fixture("npm-search.json")));
     NpmSource src =
@@ -113,6 +115,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aBuildForOneSystemIsNotAResultAndItsBasePackageIs() {
     server.route(
         "/-/v1/search",
@@ -136,6 +139,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmGetsAtMost64CharactersCutAtAWordBecauseItRejectsLongerText() {
     server.route("/-/v1/search", FixtureServer.Reply.ok("{\"objects\":[]}"));
     NpmSource src = source();
@@ -151,6 +155,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmCutsASingleWordLongerThan64Characters() {
     server.route("/-/v1/search", FixtureServer.Reply.ok("{\"objects\":[]}"));
     source().search(q("x".repeat(80)));
@@ -158,6 +163,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmGetsAShortQueryWithItsExpandedTermsUnchanged() {
     server.route("/-/v1/search", FixtureServer.Reply.ok("{\"objects\":[]}"));
     source().search(new SourceQuery("mcp postgres", List.of("database"), null, 10));
@@ -181,6 +187,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmPackageWithAnUnusableLinkFallsBackToItsRegistryPage() {
     server.route(
         "/-/v1/search",
@@ -202,6 +209,7 @@ class NpmSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void npmRepositoryLinkKeepsItsMonorepoSubDirectory() {
     server.route(
         "/-/v1/search",

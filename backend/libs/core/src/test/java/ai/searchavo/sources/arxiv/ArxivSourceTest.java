@@ -7,6 +7,7 @@ import ai.searchavo.platform.resilience.OutboundThrottle;
 import ai.searchavo.search.SourceFailure;
 import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -59,6 +60,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void everyCallTakesTheSharedThreeSecondSlotFirst() {
     server.route(
         "/api/query", FixtureServer.Reply.ok("<feed xmlns=\"http://www.w3.org/2005/Atom\"/>"));
@@ -70,6 +72,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void whenAnotherReplicaHoldsTheSlotOrRedisIsDownTheCallIsRateLimitedWithoutReachingArxiv() {
     slotFree = false;
 
@@ -85,6 +88,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void mapsTheRecordedAtomFeedToPapers() {
     server.route("/api/query", FixtureServer.Reply.ok(FixtureServer.fixture("arxiv-search.xml")));
 
@@ -148,6 +152,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void aFeedWithADoctypeIsUnavailableAndNoEntityIsResolved() {
     server.route("/secret", FixtureServer.Reply.ok("leaked"));
     server.route(
@@ -167,6 +172,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void searchWordsAreCleanedOfQuerySyntaxAndLimitedToAiCategories() {
     server.route(
         "/api/query", FixtureServer.Reply.ok("<feed xmlns=\"http://www.w3.org/2005/Atom\"/>"));
@@ -181,6 +187,7 @@ class ArxivSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void browsingListsNewestSubmissionsInAiCategoriesInsideTheWindow() {
     SourceQuery browse =
         new SourceQuery(

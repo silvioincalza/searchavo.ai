@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -60,6 +61,7 @@ class HackerNewsSourceTest {
       """;
 
   @Test
+  @UseCase(id = "UC-001")
   void aStoryIsTheLinkedPageAsNewsWithItsDate() {
     server.route("/api/v1/search", FixtureServer.Reply.ok(STORIES));
 
@@ -104,6 +106,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aStoryLinkingToAShadowLibraryIsLeftOut() {
     server.route(
         "/api/v1/search",
@@ -123,6 +126,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void storiesWithoutALinkOrNotAboutAiAreLeftOutAndRanksStayConsecutive() {
     server.route("/api/v1/search", FixtureServer.Reply.ok(STORIES));
 
@@ -133,6 +137,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void asksForStoriesWithTheContentWords() {
     server.route("/api/v1/search", FixtureServer.Reply.ok("{\"hits\":[]}"));
 
@@ -175,6 +180,7 @@ class HackerNewsSourceTest {
       """;
 
   @Test
+  @UseCase(id = "UC-001")
   void announcementsNamedByTheirModelAreKept() {
     server.route("/api/v1/search", FixtureServer.Reply.ok(ANNOUNCEMENTS));
 
@@ -184,6 +190,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void returnsAtMostTheLimitAfterTheFilter() {
     server.route("/api/v1/search", FixtureServer.Reply.ok(ANNOUNCEMENTS));
 
@@ -195,6 +202,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aDateBoundAsksOnlyForStoriesFromThatDay() {
     server.route("/api/v1/search", FixtureServer.Reply.ok("{\"hits\":[]}"));
 
@@ -217,6 +225,7 @@ class HackerNewsSourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A1: Invalid Query or Filter")
   void aBlankQueryMakesNoCall() {
     assertThat(source().search(new SourceQuery(" ", List.of(), null, 10))).isEmpty();
     assertThat(server.requests).isEmpty();

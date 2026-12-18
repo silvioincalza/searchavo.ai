@@ -11,6 +11,7 @@ import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
 import ai.searchavo.search.Vitality;
 import ai.searchavo.search.VitalityPolicy;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -57,6 +58,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void huggingFaceModelsMapIdDatesLicenseAndMetrics() {
     server.route("/api/models", FixtureServer.Reply.ok(FixtureServer.fixture("hf-models.json")));
     HuggingFaceModelsSource src =
@@ -131,6 +133,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aModelStatesIfTheHubDisabledItAndTheHubIsAskedForThatFact() {
     server.route(
         "/api/models",
@@ -161,6 +164,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void huggingFaceSpacesAreAppsForBothAudiences() {
     server.route("/api/spaces", FixtureServer.Reply.ok(FixtureServer.fixture("hf-spaces.json")));
     SourceHit h = spaces().search(q("translate")).getFirst();
@@ -216,6 +220,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void huggingFace429IsRateLimited() {
     server.route("/api/models", new FixtureServer.Reply(429, "{}", Map.of("Retry-After", "30"), 0));
     HuggingFaceModelsSource src =
@@ -231,6 +236,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aHubIdThatIsNoValidUrlPathIsSkippedAndTheOtherModelsAreKept() {
     server.route(
         "/api/models",
@@ -251,6 +257,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aSpaceStatesIfItRunsNowAndEverySpaceIsReturned() {
     server.route(
         "/api/spaces",
@@ -280,6 +287,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void spacesAreFoundByMeaningFirstWithTheSentenceAndItsCategory() {
     server.route(
         "/api/spaces/semantic-search",
@@ -301,6 +309,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aNeedWithNoKnownCategoryIsAskedByItsSentenceAlone() {
     server.route("/api/spaces/semantic-search", FixtureServer.Reply.ok("[]"));
     server.route("/api/spaces", FixtureServer.Reply.ok("[]"));
@@ -313,6 +322,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void whenTheMeaningFindsNothingTheWordsAreSearched() {
     server.route("/api/spaces/semantic-search", FixtureServer.Reply.ok("[]"));
     server.route(
@@ -325,6 +335,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void whenNoSpaceFoundByMeaningCanBeAResultTheWordsAreSearched() {
     server.route(
         "/api/spaces/semantic-search",
@@ -344,6 +355,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001", scenario = "A4: A Source Fails, Times Out or Is Paused")
   void whenTheSearchByMeaningFailsTheWordsAreSearched() {
     server.route("/api/spaces/semantic-search", new FixtureServer.Reply(404, "{}", Map.of(), 0));
     server.route(
@@ -356,6 +368,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aDateWindowIsNotAskedByMeaning() {
     server.route("/api/spaces", FixtureServer.Reply.ok("[]"));
 
@@ -366,6 +379,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void spacesAreAskedMostLikedFirst() {
     server.route("/api/spaces", FixtureServer.Reply.ok("[]"));
 
@@ -377,6 +391,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void spacesOfADateWindowAreAskedByTrend() {
     server.route("/api/spaces", FixtureServer.Reply.ok("[]"));
 
@@ -388,6 +403,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void spacesAskTheHubForTheRuntimeStageInTheSameCall() {
     server.route("/api/spaces", FixtureServer.Reply.ok("[]"));
 
@@ -409,6 +425,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aTaskQueryAsksForTheTaskTagMostLikedFirstAndFillsAThinPage() {
     server.route("/api/models", FixtureServer.Reply.ok("[{\"id\":\"BAAI/bge-reranker-v2-m3\"}]"));
     HuggingFaceModelsSource src =
@@ -447,6 +464,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aQueryWithoutTaskWordsSearchesItsWords() {
     server.route("/api/models", FixtureServer.Reply.ok("[]"));
     HuggingFaceModelsSource src =
@@ -463,6 +481,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aQueryWithoutTaskWordsKeepsTheHubOrderInOneCall() {
     server.route(
         "/api/models", FixtureServer.Reply.ok("[{\"id\":\"acme/one\"},{\"id\":\"acme/two\"}]"));
@@ -478,6 +497,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aTaskQueryWithoutOtherWordsMakesOneCall() {
     server.route("/api/models", FixtureServer.Reply.ok("[]"));
 
@@ -491,6 +511,7 @@ class HuggingFaceSourcesTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aTranslatedQueryFindsTheTaskInTheFullTranslation() {
     server.route("/api/models", FixtureServer.Reply.ok("[]"));
 

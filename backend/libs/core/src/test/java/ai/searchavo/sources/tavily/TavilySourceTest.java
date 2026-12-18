@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import ai.searchavo.search.SourceHit;
 import ai.searchavo.search.SourceQuery;
+import ai.searchavo.search.usecase.UseCase;
 import ai.searchavo.shared.Audience;
 import ai.searchavo.shared.CanonicalUrl;
 import ai.searchavo.shared.DateFact;
@@ -53,6 +54,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void plannedWebQueryIsSentAsWrittenWithoutKeywordsOrSuffix() {
     server.route("/search", FixtureServer.Reply.ok(NEWS));
     SourceQuery query =
@@ -89,6 +91,7 @@ class TavilySourceTest {
       """;
 
   @Test
+  @UseCase(id = "UC-001")
   void webPageTitlesLoseTheSiteNameAndGitHubPagesShowTheRepository() {
     server.route("/search", FixtureServer.Reply.ok(PAGE_TITLES));
 
@@ -134,6 +137,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aNewsResultWhoseTitleNamesAnEventIsAnEvent() {
     JsonNode result =
         JsonMapper.builder()
@@ -152,6 +156,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aCopyOfABookOnAShadowLibraryIsNeverAResult() {
     JsonNode result =
         JsonMapper.builder()
@@ -174,6 +179,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aPageOnTavilysOwnSiteIsNotAResultItIsNoPublishersArticle() {
     JsonNode result =
         JsonMapper.builder()
@@ -205,6 +211,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aPublisherWhoseHostOnlyContainsTavilyIsKept() {
     JsonNode result =
         JsonMapper.builder()
@@ -226,6 +233,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aResultStatesItsDayItsPositionAndTheTagsTheCallerGives() {
     JsonNode result =
         JsonMapper.builder()
@@ -279,6 +287,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void aTypeTheCallerGivesIsKeptWhateverTheTitleSays() {
     JsonNode result =
         JsonMapper.builder()
@@ -303,6 +312,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void withoutAPlannedWebQueryTheKeywordsGetTheAiBias() {
     server.route("/search", FixtureServer.Reply.ok("{\"results\":[]}"));
 
@@ -313,6 +323,7 @@ class TavilySourceTest {
   }
 
   @Test
+  @UseCase(id = "UC-001")
   void eachCallCostsACreditSoTheSourceIsMeteredAndKeepsNoPerSourceCache() {
     var descriptor =
         new TavilySource(
