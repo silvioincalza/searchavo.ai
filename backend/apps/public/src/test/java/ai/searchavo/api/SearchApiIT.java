@@ -271,7 +271,6 @@ class SearchApiIT extends ApiTestBase {
   @Test
   @UseCase(
       id = "UC-001",
-      scenario = "A3: Query in Another Language",
       businessRules = {"BR-021"})
   void italianQueryIsExpandedAndDisclosed() throws Exception {
     mvc.perform(get("/api/v1/search").param("q", "app per tradurre"))
