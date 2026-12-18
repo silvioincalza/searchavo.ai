@@ -259,7 +259,7 @@ class GitHubSourceTest {
   }
 
   @Test
-  @UseCase(id = "UC-001")
+  @UseCase(id = "UC-001", scenario = "A3: Query in Another Language")
   void aTranslatedQueryIsSentInEnglishOnly() {
     SourceQuery translated =
         new SourceQuery(
