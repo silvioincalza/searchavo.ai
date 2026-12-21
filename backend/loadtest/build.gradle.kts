@@ -1,6 +1,6 @@
 plugins {
   java
-  id("io.gatling.gradle") version "3.16.1"
+  id("io.gatling.gradle") version "3.17.0"
   id("searchavo.format")
 }
 
