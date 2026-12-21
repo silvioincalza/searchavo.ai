@@ -23,7 +23,7 @@ dependencies {
   testFixturesApi("org.springframework.boot:spring-boot-testcontainers")
   testFixturesApi("org.testcontainers:testcontainers-junit-jupiter")
   testFixturesApi("org.testcontainers:testcontainers-postgresql")
-  testFixturesApi("net.ttddyy:datasource-proxy:1.11.1")
+  testFixturesApi("net.ttddyy:datasource-proxy:1.11.2")
   testFixturesApi("com.tngtech.archunit:archunit-junit5:${property("archunitVersion")}")
   testFixturesApi("org.springframework.modulith:spring-modulith-core")
   testFixturesApi(project(":libs:schema"))
